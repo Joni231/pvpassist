@@ -1,15 +1,11 @@
 package de.pvpassist;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * PvP-Assist 4.4.0
@@ -31,15 +27,15 @@ public class PvpAssist implements ClientModInitializer {
 		Features.load();
 		KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("pvpassist", "main"));
 		// Alle Tasten absichtlich ohne Belegung - du legst sie selbst unter Optionen > Steuerung fest.
-		toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
-		menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
-		elytraKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.elytramace", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
-		tntKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.tntcart", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
-		skyKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.skymace", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
+		toggleKey = V.key("key.pvpassist.toggle", (char) 0, cat);
+		menuKey = V.key("key.pvpassist.menu", (char) 0, cat);
+		elytraKey = V.key("key.pvpassist.elytramace", (char) 0, cat);
+		tntKey = V.key("key.pvpassist.tntcart", (char) 0, cat);
+		skyKey = V.key("key.pvpassist.skymace", (char) 0, cat);
 
 		ClientTickEvents.END_CLIENT_TICK.register(PvpAssist::tick);
 		// Wird bei jedem Bild aufgerufen -> weiche Kameradrehung bei Elytra-Mace / TNT-Cart (zeichnet nichts)
-		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("pvpassist", "smooth_rotation"), (graphics, delta) -> {
+		V.hud(Identifier.fromNamespaceAndPath("pvpassist", "smooth_rotation"), graphics -> {
 			Rot.frame();
 			TargetHud.render(graphics);
 		});
@@ -56,7 +52,7 @@ public class PvpAssist implements ClientModInitializer {
 			msg(enabled ? "§aAN" : "§cAUS");
 		}
 		while (menuKey.consumeClick()) {
-			if (mc.gui.screen() == null) mc.gui.setScreen(new FeatureScreen());
+			if (V.screen() == null) V.setScreen(new FeatureScreen());
 		}
 		while (elytraKey.consumeClick()) {
 			if (hotkeyAllowed(Features.F.ELYTRA_MACE)) ElytraMace.toggle();
@@ -151,6 +147,6 @@ public class PvpAssist implements ClientModInitializer {
 
 	public static void msg(String text) {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.player != null) mc.player.sendSystemMessage(Component.literal("§6[PvP-Assist] §f" + text));
+		if (mc.player != null) V.chat(Component.literal("§6[PvP-Assist] §f" + text));
 	}
 }

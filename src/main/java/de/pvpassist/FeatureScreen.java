@@ -1,6 +1,5 @@
 package de.pvpassist;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -10,7 +9,7 @@ import net.minecraft.network.chat.Component;
  * Menue mit allen Funktionen: Klick schaltet an/aus, wird sofort gespeichert.
  * Ganz oben der Hauptschalter (alles an/aus).
  */
-public class FeatureScreen extends Screen {
+public class FeatureScreen extends VScreen {
 	private static final int ROW = 22;
 	private static final int BTN_W = 160;
 	private static final int GAP = 8;
@@ -67,8 +66,7 @@ public class FeatureScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(g, mouseX, mouseY, delta);
+	protected void draw(Gfx g, int mouseX, int mouseY, float delta) {
 		g.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
 	}
 
