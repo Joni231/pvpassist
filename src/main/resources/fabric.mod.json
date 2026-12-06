@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "pvpassist",
+	"version": "${version}",
+	"name": "PvP-Assist",
+	"description": "PvP-Hilfe fuer Anarchy-Server: Breach-/Axt-/Density-Swap, Lunge-Swap, Auto-Totem, Smart-Gapple, Loeschen, Cobweb, Elytra-Mace und TNT-Cart auf Hotkey.",
+	"authors": ["Joni231"],
+	"license": "All-Rights-Reserved",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["de.pvpassist.PvpAssist"]
+	},
+	"mixins": ["pvpassist.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
