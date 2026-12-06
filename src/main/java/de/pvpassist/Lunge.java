@@ -43,7 +43,7 @@ public final class Lunge {
 		LocalPlayer p = mc.player;
 		pendingCarrier = false;
 		restoreSlot = -1;
-		if (p == null || !PvpAssist.enabled || PvpAssist.busy()) return false;
+		if (p == null || !PvpAssist.enabled || PvpAssist.busy() || !Features.on(Features.F.LUNGE_SWAP)) return false;
 
 		int sel = Inv.selected();
 		ItemStack held = p.getMainHandItem();

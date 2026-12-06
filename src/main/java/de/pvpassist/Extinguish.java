@@ -35,7 +35,7 @@ public final class Extinguish {
 			cooldown--;
 			return;
 		}
-		if (PvpAssist.busy()) return;
+		if (PvpAssist.busy() || !Features.on(Features.F.EXTINGUISH)) return;
 		if (!p.isOnFire() || p.isInWater() || p.isInLava() || p.isFallFlying()) return;
 		if (p.hasEffect(MobEffects.FIRE_RESISTANCE)) return;
 		if (mc.level.dimension() == Level.NETHER) return; // Wasser verdampft dort

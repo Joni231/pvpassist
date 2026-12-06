@@ -24,7 +24,7 @@ public final class SwordSwap {
 	public static void beforeAttack(Entity target) {
 		restore = -1;
 		TargetHud.hit(target);
-		if (!PvpAssist.enabled || bypass || PvpAssist.busy()) return;
+		if (!PvpAssist.enabled || bypass || PvpAssist.busy() || !Features.on(Features.F.SWORD_SWAP)) return;
 		LocalPlayer p = Minecraft.getInstance().player;
 		if (p == null) return;
 

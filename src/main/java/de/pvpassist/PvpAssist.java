@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * PvP-Assist 4.0.0
+ * PvP-Assist 4.4.0
  *
  * Du kaempfst selbst. Die Mod nimmt dir nur Handgriffe ab und nutzt dabei
  * ausschliesslich Vanilla-Mechaniken (u. a. Attribute Swapping, MC-28289).
@@ -24,13 +24,15 @@ public class PvpAssist implements ClientModInitializer {
 	/** Wer gerade Haende/Hotbar exklusiv benutzt (Elytra-Mace, TNT-Cart, Essen). null = niemand. */
 	private static String busyOwner = null;
 
-	private static KeyMapping toggleKey, elytraKey, tntKey, skyKey;
+	private static KeyMapping toggleKey, menuKey, elytraKey, tntKey, skyKey;
 
 	@Override
 	public void onInitializeClient() {
+		Features.load();
 		KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("pvpassist", "main"));
 		// Alle Tasten absichtlich ohne Belegung - du legst sie selbst unter Optionen > Steuerung fest.
 		toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
+		menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
 		elytraKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.elytramace", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
 		tntKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.tntcart", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
 		skyKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.pvpassist.skymace", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
@@ -50,21 +52,20 @@ public class PvpAssist implements ClientModInitializer {
 		}
 
 		while (toggleKey.consumeClick()) {
-			enabled = !enabled;
-			if (!enabled) resetAll();
+			setEnabled(!enabled);
 			msg(enabled ? "§aAN" : "§cAUS");
 		}
+		while (menuKey.consumeClick()) {
+			if (mc.gui.screen() == null) mc.gui.setScreen(new FeatureScreen());
+		}
 		while (elytraKey.consumeClick()) {
-			if (!enabled) msg("Assist ist aus.");
-			else ElytraMace.toggle();
+			if (hotkeyAllowed(Features.F.ELYTRA_MACE)) ElytraMace.toggle();
 		}
 		while (tntKey.consumeClick()) {
-			if (!enabled) msg("Assist ist aus.");
-			else TntCart.toggle();
+			if (hotkeyAllowed(Features.F.TNT_CART)) TntCart.toggle();
 		}
 		while (skyKey.consumeClick()) {
-			if (!enabled) msg("Assist ist aus.");
-			else SkyMace.toggle();
+			if (hotkeyAllowed(Features.F.SKY_MACE)) SkyMace.toggle();
 		}
 
 		if (!enabled || !mc.player.isAlive()) {
@@ -73,15 +74,49 @@ public class PvpAssist implements ClientModInitializer {
 		}
 
 		// Reihenfolge = Prioritaet
-		AutoTotem.tick();
+		if (Features.on(Features.F.AUTO_TOTEM)) AutoTotem.tick();
 		ElytraMace.tick();
 		TntCart.tick();
 		SkyMace.tick();
-		SmartGapple.tick();
+		if (Features.on(Features.F.SMART_GAPPLE)) SmartGapple.tick();
+		// Laeuft auch fuer die Wasser-Landung beim Elytra-Mace weiter; Selbst-Loeschen prueft den Schalter selbst
 		Extinguish.tick();
-		WebAssist.tick();
+		if (Features.on(Features.F.COBWEB)) WebAssist.tick();
 		Lunge.tick();
-		HotbarFill.tick();
+		if (Features.on(Features.F.HOTBAR_FILL)) HotbarFill.tick();
+	}
+
+	private static boolean hotkeyAllowed(Features.F f) {
+		if (!enabled) {
+			msg("Assist ist aus.");
+			return false;
+		}
+		if (!Features.on(f)) {
+			msg(f.label + " ist im Menue ausgeschaltet.");
+			return false;
+		}
+		return true;
+	}
+
+	public static void setEnabled(boolean on) {
+		enabled = on;
+		if (!on) resetAll();
+	}
+
+	/** Eine Funktion wurde im Menue umgeschaltet: laufende Ablaeufe davon sofort beenden. */
+	public static void onFeatureChanged(Features.F f) {
+		if (Features.on(f)) return;
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player == null) return;
+		switch (f) {
+			case ELYTRA_MACE -> ElytraMace.stop(null);
+			case TNT_CART -> TntCart.stop(null);
+			case SKY_MACE -> SkyMace.stop(null);
+			case SMART_GAPPLE -> SmartGapple.stop();
+			case LUNGE_SWAP -> Lunge.reset();
+			default -> {
+			}
+		}
 	}
 
 	private static void resetAll() {

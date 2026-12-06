@@ -36,6 +36,11 @@ public final class TntCart {
 		return Minecraft.getInstance();
 	}
 
+	/** true, solange der Ablauf laeuft. */
+	public static boolean running() {
+		return s != S.OFF;
+	}
+
 	public static void toggle() {
 		if (s != S.OFF) stop("abgebrochen.");
 		else start();

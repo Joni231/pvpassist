@@ -42,7 +42,7 @@ public final class TargetHud {
 
 	public static void render(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!PvpAssist.enabled || mc.player == null || mc.level == null || mc.gui.screen() != null) return;
+		if (!PvpAssist.enabled || !Features.on(Features.F.TARGET_HUD) || mc.player == null || mc.level == null || mc.gui.screen() != null) return;
 		LivingEntity t = target();
 		if (t == null) return;
 

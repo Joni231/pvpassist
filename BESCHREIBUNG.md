@@ -1,8 +1,11 @@
-# PvP-Assist 4.3.0 (Fabric, Minecraft 26.2)
+# PvP-Assist 4.4.0 (Fabric, Minecraft 26.2)
 
 Du kämpfst, bewegst dich und baust selbst. Die Mod übernimmt nur Handgriffe, und zwar ausschließlich mit Mechaniken, die es im Spiel gibt. Sie gibt dir keine zusätzliche Reichweite und keinen Speed.
 
-## Immer aktiv
+## Menü: Funktionen an/aus
+Unter **Optionen → Steuerung → PvP-Assist** legst du eine Taste für **„Menü: Funktionen an/aus“** fest. Damit öffnest du eine Liste aller Funktionen. Ein Klick schaltet eine Funktion an oder aus, ganz oben gibt es den Hauptschalter für alles. Deine Auswahl wird gespeichert (`.minecraft\config\pvpassist.json`). Am Anfang ist alles an.
+
+## Funktionen
 - **Schwert-Swap:** Du schlägst mit dem Schwert. Im Moment des Treffers wechselt die Mod:
   - Blockt der Gegner, nimmt sie die **Axt** und bricht sein Schild.
   - Fällst du gerade, nimmt sie den **Density-Mace**.
@@ -36,4 +39,4 @@ Wenn du während eines Ablaufs die Maus bewegst, WASD, Springen oder Schleichen 
 ```
 gradlew.bat build
 ```
-Die Mod liegt danach in `build\libs\pvpassist-4.3.0.jar`.
+Die Mod liegt danach in `build\libs\pvpassist-4.4.0.jar`.
