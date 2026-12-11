@@ -42,6 +42,7 @@ public class PvpAssist implements ClientModInitializer {
 	}
 
 	private static void tick(Minecraft mc) {
+		Updater.tick();
 		if (mc.player == null || mc.level == null || mc.gameMode == null) {
 			resetAll();
 			return;

@@ -1,4 +1,4 @@
-# PvP-Assist 4.4.0 (Fabric, Minecraft 26.2)
+# PvP-Assist 4.5.0 (Fabric, Minecraft 26.2)
 
 Du kämpfst, bewegst dich und baust selbst. Die Mod übernimmt nur Handgriffe, und zwar ausschließlich mit Mechaniken, die es im Spiel gibt. Sie gibt dir keine zusätzliche Reichweite und keinen Speed.
 

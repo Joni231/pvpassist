@@ -1,4 +1,4 @@
-# PvP-Assist 4.4.0
+# PvP-Assist 4.5.0
 
 Fabric-Mod für **Minecraft 1.21.11, 26.1, 26.2 und 26.3 (Java Edition)**.
 
@@ -12,14 +12,18 @@ Wähle deine Minecraft-Version:
 
 | Minecraft | Download |
 |---|---|
-| **26.3** | [Version 4.4.0 für 26.3](https://github.com/Joni231/pvpassist/releases/tag/v4.4.0-mc26.3) |
-| **26.2** | [Version 4.4.0 für 26.2](https://github.com/Joni231/pvpassist/releases/tag/v4.4.0-mc26.2) |
-| **26.1** | [Version 4.4.0 für 26.1](https://github.com/Joni231/pvpassist/releases/tag/v4.4.0-mc26.1) |
-| **1.21.11** | [Version 4.4.0 für 1.21.11](https://github.com/Joni231/pvpassist/releases/tag/v4.4.0-mc1.21.11) |
+| **26.3** | [Version 4.5.0 für 26.3](https://github.com/Joni231/pvpassist/releases/tag/v4.5.0-mc26.3) |
+| **26.2** | [Version 4.5.0 für 26.2](https://github.com/Joni231/pvpassist/releases/tag/v4.5.0-mc26.2) |
+| **26.1** | [Version 4.5.0 für 26.1](https://github.com/Joni231/pvpassist/releases/tag/v4.5.0-mc26.1) |
+| **1.21.11** | [Version 4.5.0 für 1.21.11](https://github.com/Joni231/pvpassist/releases/tag/v4.5.0-mc1.21.11) |
 
-Im Release findest du die Datei `pvpassist-4.4.0+mc….jar`.
+Im Release findest du die Datei `pvpassist-4.5.0+mc….jar`.
 
 Alle Versionen: [Releases](https://github.com/Joni231/pvpassist/releases)
+
+## Updates
+
+Ab dieser Version prüft die Mod beim Start selbst, ob es auf GitHub eine neuere Version für deine Minecraft-Version gibt. Wenn ja, fragt sie dich im Hauptmenü, ob du aktualisieren willst. Die neue Datei wird heruntergeladen und ersetzt die alte, sobald du Minecraft beendest – beim nächsten Start ist das Update aktiv.
 
 ## Installieren
 
