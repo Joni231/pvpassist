@@ -1,0 +1,16 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+// 1.21.11 ist noch verschleiert und braucht ein anderes Build-Skript
+def mc = startParameter.projectProperties.get('mc') ?: '26.2'
+if (mc == '1.21.11') rootProject.buildFileName = 'build-legacy.gradle'
+
+rootProject.name = 'pvpassist-meteor'
